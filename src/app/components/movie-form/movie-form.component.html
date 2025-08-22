@@ -1,0 +1,24 @@
+<h2>Ajouter un film</h2>
+<form [formGroup]="movieForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Titre</label>
+    <input formControlName="title" />
+  </div>
+  <div>
+    <label>Réalisateur</label>
+    <input formControlName="director" />
+  </div>
+  <div>
+    <label>Année</label>
+    <input type="number" formControlName="releaseYear" />
+  </div>
+  <div>
+    <label>Affiche (URL)</label>
+    <input formControlName="posterUrl" />
+  </div>
+  <div>
+    <label>Synopsis</label>
+    <textarea formControlName="synopsis"></textarea>
+  </div>
+  <button type="submit" [disabled]="!movieForm.valid">Ajouter</button>
+</form>

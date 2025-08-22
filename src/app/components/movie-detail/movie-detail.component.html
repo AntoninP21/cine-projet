@@ -1,0 +1,11 @@
+<div *ngIf="movie" class="detail">
+  <img [src]="movie.posterUrl" alt="Affiche de {{ movie.title }}" />
+  <h2>{{ movie.title }}</h2>
+  <p><strong>Année :</strong> {{ movie.releaseYear }}</p>
+  <p><strong>Réalisateur :</strong> {{ movie.director }}</p>
+  <p><strong>Synopsis :</strong> {{ movie.synopsis }}</p>
+  <div class="buttons">
+    <button (click)="goBack()">Retour à la liste</button>
+    <button (click)="deleteMovie()">Supprimer</button>
+  </div>
+</div>

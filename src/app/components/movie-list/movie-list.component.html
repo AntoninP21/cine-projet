@@ -1,0 +1,14 @@
+<div class="search-container">
+  <input [formControl]="searchControl" placeholder="Rechercher un film..." />
+</div>
+<div class="grid">
+  <a *ngFor="let movie of movies" [routerLink]="['/movies', movie.id]" class="card">
+    <img [src]="movie.posterUrl" alt="Affiche de {{ movie.title }}" />
+    <div class="title">{{ movie.title }}</div>
+  </a>
+</div>
+<div class="pagination">
+  <button (click)="previousPage()" [disabled]="page === 1">Précédent</button>
+  <span>Page {{ page }} / {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="page >= totalPages">Suivant</button>
+</div>
